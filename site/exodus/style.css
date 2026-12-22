@@ -31,3 +31,14 @@ footer b{color:#b9c0d0}
 footer a{color:var(--mut)}
 ul{padding-left:20px;color:#b9c0d0}
 @media(max-width:640px){h1{font-size:27px}.grid{grid-template-columns:1fr}nav{display:none}}
+.notice{background:linear-gradient(90deg,rgba(255,92,92,.16),rgba(255,92,92,.04));border-bottom:1px solid rgba(255,92,92,.26);color:#ffb8b8;font-size:13px;padding:9px 0;text-align:center}
+.pub{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin:14px 0 0}
+.chips{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:12px;color:var(--mut)}
+.app{display:grid;grid-template-columns:148px 1fr;min-height:250px}
+.app-side{background:#0c0f16;border-right:1px solid var(--line);padding:16px}
+.app-side i{display:block;height:9px;background:#1b2030;border-radius:4px;margin-bottom:10px}
+.bal{font-size:26px;font-weight:700;letter-spacing:-.6px;margin:0 0 2px}
+.row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:13px;color:#cbd2e0}
+.modal{border:1px solid #2a3150;background:#141a2b;border-radius:10px;padding:14px 16px;margin-top:14px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.sha{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#5f6880;word-break:break-all;margin:6px 0 0}
