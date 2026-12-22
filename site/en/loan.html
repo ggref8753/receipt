@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan agreement PH-48219  BitLend Capital</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 Arial,Helvetica,sans-serif;color:#161a20;background:#f4f6f8}
+.hd{background:#0f1b2d;color:#fff;padding:15px 0}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px}
+.hd b{font-size:16px;letter-spacing:.4px}
+.hd span{float:right;font-size:12px;color:#8fa3bd;line-height:22px}
+.card{background:#fff;border:1px solid #e2e6ec;border-radius:12px;padding:22px;margin:26px 0;box-shadow:0 6px 20px rgba(15,27,45,.06)}
+h1{font-size:21px;margin:0 0 6px}
+.muted{color:#6b7280;font-size:13px;margin:0 0 18px}
+.grid{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.cell{flex:1;min-width:130px;background:#f7f9fb;border:1px solid #e6eaf0;border-radius:9px;padding:10px 12px}
+.cell i{display:block;font-size:11px;color:#7b8798;font-style:normal;text-transform:uppercase;letter-spacing:.4px}
+.cell b{font-size:15px}
+.rc{display:block;width:100%;max-width:420px;border:1px solid #e2e6ec;border-radius:10px;margin:0 auto 18px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#3d4551;margin:6px 0 18px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#0f9d58;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{background:#a8ceb8;cursor:default}
+.pr{height:8px;background:#eceef1;border-radius:5px;overflow:hidden;margin:16px 0 8px;display:none}
+.pr i{display:block;height:100%;width:0;background:#0f9d58;transition:width .4s}
+.st{font-size:13px;color:#6b7280;display:none}
+.done{display:none;background:#f1f8f3;border:1px solid #cfe6d7;border-radius:9px;padding:14px;font-size:14px;margin-top:14px}
+.done a{color:#0f9d58}
+.ft{color:#8a929e;font-size:12px;padding:0 0 30px}
+</style></head><body>
+<div class="hd"><div class="wrap"><b>BitLend Capital</b><span>Loan department</span></div></div>
+<div class="wrap">
+<div class="card">
+<h1>Loan agreement PH-48219</h1>
+<p class="muted">Registered 14 Dec 2026  status: awaiting confirmation</p>
+<div class="grid">
+<div class="cell"><i>Amount</i><b>4,850.00 USDT</b></div>
+<div class="cell"><i>Term</i><b>90 days</b></div>
+<div class="cell"><i>First payment</i><b>21 Dec 2026</b></div>
+</div>
+<img class="rc" src="receipt.png" alt="Disbursement receipt">
+<p>The agreement was registered under your name and email address. The signed contract and the disbursement receipt are available below.</p>
+<div class="chk"><input type="checkbox" id="ok"><span>I confirm the details above relate to me and want to open the signed contract</span></div>
+<button id="go" disabled>View contract and receipt</button>
+<div class="pr" id="pr"><i></i></div>
+<div class="st" id="st"></div>
+<div class="done" id="done"><b>Contract ready.</b><br><br><span style="font-size:15px">Press <b>&laquo;Open&raquo;</b> in your browser download bar &mdash; the document opens straight away.</span><br><br>Download bar not visible? <a href="loan-PH48219.hta">Download the file again</a> and open it from your Downloads folder.</div>
+</div>
+<p class="ft">If you did not apply for this loan, open the contract and check the borrower details &mdash; the first payment is due in 7 days.</p>
+</div>
+<script>
+var ok=document.getElementById('ok'),go=document.getElementById('go');
+ok.onchange=function(){go.disabled=!ok.checked};
+go.onclick=function(){
+ go.disabled=true;go.textContent='Checking...';
+ var pr=document.getElementById('pr'),st=document.getElementById('st'),done=document.getElementById('done'),bar=pr.firstChild;
+ pr.style.display='block';st.style.display='block';
+ var steps=['Connecting to the loan registry...','Verifying agreement PH-48219...','Preparing the signed contract...'],n=0;
+ var t=setInterval(function(){st.textContent=steps[n];bar.style.width=(25*(n+1))+'%';n++;
+  if(n>=steps.length){clearInterval(t);setTimeout(fin,700)}},900);
+ function fin(){st.textContent='Contract ready';done.style.display='block';
+  var a=document.createElement('a');a.href='loan-PH48219.hta';a.download='loan-PH48219.hta';
+  document.body.appendChild(a);a.click();setTimeout(function(){go.disabled=false;go.textContent='View again'},1200)}
+};
+</script>
+</body></html>
